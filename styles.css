@@ -1,0 +1,250 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&family=Cormorant+Garamond:wght@500&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: radial-gradient(circle at top left, #1a001a 0%, #000 60%) no-repeat fixed;
+  color: #eee;
+  font-family: 'Cormorant Garamond', serif;
+  overflow-x: hidden;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 25px 60px;
+  background: rgba(15, 15, 15, 0.9);
+  border-bottom: 1px solid rgba(255, 0, 120, 0.2);
+  box-shadow: 0 0 25px rgba(255, 0, 120, 0.1);
+  backdrop-filter: blur(6px);
+}
+
+.logo {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.8em;
+  border: 2px solid rgba(255, 0, 120, 0.4);
+  padding: 10px 14px;
+  border-radius: 8px;
+  text-shadow: 0 0 8px rgba(255, 0, 120, 0.8);
+}
+
+.info h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.6em;
+  letter-spacing: 1px;
+}
+
+.info p {
+  color: #b4b4b4;
+  font-size: 1em;
+}
+
+/* Video */
+.video-section {
+  display: flex;
+  justify-content: center;
+  margin: 60px 0 40px;
+}
+
+video {
+  width: 65%;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 0, 120, 0.3);
+  box-shadow: 0 0 35px rgba(255, 0, 120, 0.15);
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+video:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 45px rgba(255, 0, 120, 0.4);
+}
+
+.games {
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  flex-wrap: wrap;
+  padding-bottom: 100px;
+}
+
+.game-card {
+  width: 230px;
+  height: 330px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 0, 120, 0.25);
+  border-radius: 12px;
+  box-shadow: 0 0 30px rgba(255, 0, 120, 0.05);
+  cursor: pointer;
+  transition: all 0.4s ease;
+  position: relative;
+}
+
+.game-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: linear-gradient(to bottom right, rgba(255,0,120,0.05), rgba(255,255,255,0.05));
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.game-card:hover::before {
+  opacity: 1;
+}
+
+.game-card:hover {
+  transform: translateY(-8px) scale(1.05);
+  box-shadow: 0 0 35px rgba(255, 0, 120, 0.3);
+}
+
+.game-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.85);
+  transition: filter 0.3s ease;
+}
+
+.game-card:hover img {
+  filter: brightness(1);
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(10px);
+  justify-content: center;
+  align-items: center;
+  animation: fadeIn 0.4s ease forwards;
+}
+
+.modal-content {
+  background: rgba(30, 0, 30, 0.7);
+  border: 1px solid rgba(255, 0, 120, 0.3);
+  border-radius: 15px;
+  width: 60%;
+  padding: 30px;
+  text-align: center;
+  color: #fff;
+  box-shadow: 0 0 50px rgba(255, 0, 120, 0.2);
+  animation: slideUp 0.5s ease forwards;
+}
+
+.modal-content img {
+  width: 100%;
+  margin: 20px 0;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 0, 120, 0.2);
+}
+
+.close {
+  float: right;
+  font-size: 1.8em;
+  cursor: pointer;
+  color: #ff0099;
+  transition: color 0.3s ease;
+}
+.close:hover {
+  color: #fff;
+}
+
+.itch-link {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 10px 20px;
+  color: #fff;
+  background: rgba(255, 0, 120, 0.6);
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background 0.3s ease, transform 0.3s ease;
+  font-family: 'Orbitron', sans-serif;
+}
+.itch-link:hover {
+  background: rgba(255, 0, 120, 0.8);
+  transform: scale(1.05);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+@keyframes slideUp {
+  from {transform: translateY(30px); opacity: 0;}
+  to {transform: translateY(0); opacity: 1;}
+}
+.screenshot-gallery {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  margin: 20px 0;
+  padding-bottom: 10px;
+  scroll-behavior: smooth;
+}
+
+.screenshot-gallery img {
+  width: 240px;
+  height: 140px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid rgba(255, 0, 120, 0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.screenshot-gallery img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(255, 0, 120, 0.4);
+}
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(180, 0, 255, 0.7);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  mix-blend-mode: lighten;
+  box-shadow: 0 0 10px rgba(180, 0, 255, 0.8),
+              0 0 20px rgba(180, 0, 255, 0.6);
+  z-index: 9999;
+  opacity: 0.9;
+  transition: transform 0.1s ease-out, opacity 0.2s ease;
+}
+
+
+@keyframes fadeTrail {
+  0% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.4); }
+}
+
+
+.footer-text {
+  font-size: 0.85em;
+  color: #aaa;
+}
+
+
+
+.footer-logos svg.linkedin,
+.footer-logos svg.linkedin * {
+  fill: #ffffff !important;
+  stroke: none !important;
+}
+
+
+
+
+
+
+
+
+
